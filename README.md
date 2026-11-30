@@ -181,10 +181,4 @@ $("ex").onclick=()=>{if(!pro()){$("st").textContent="Download is a Pro feature. 
   const st=cv.captureStream(30);rec=new MediaRecorder(st);chunks=[];
   rec.ondataavailable=e=>chunks.push(e.data);
   rec.onstop=()=>{const b=new Blob(chunks,{type:rec&&rec.mimeType||"video/webm"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="toonreel-video.webm";a.click();$("st").textContent="Video saved to your downloads."};
-  $("st").textContent="Recording… the video downloads when playback ends.";rec.start();jump(0);
- }catch(err){rec=null;$("st").textContent="Video export is not supported in this browser. Try Chrome."}
-};
-requestAnimationFrame(tick);
-</script>
-</body>
-</html>
+  $("st").textContent="Recording… the video downloads when playback ends.";rec.start()
